@@ -1,0 +1,71 @@
+/* Kiểu giấy cho bài viết: mỗi loại giấy có một món đồ nhỏ ở góc trên bên phải.
+   Chỉ là CSS: không đổi app.js hay dữ liệu, bài cũ cũng tự đẹp lên.
+   Phải nạp SAU styles.css để ghi đè đúng. */
+
+.entry-card.paper-letter,
+.entry-card.paper-postcard,
+.entry-card.paper-lined,
+.entry-card.paper-starry { position: relative; }
+
+.entry-card.paper-letter::before,
+.entry-card.paper-postcard::before,
+.entry-card.paper-lined::before,
+.entry-card.paper-starry::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+/* 💌 Thư tình: phong bì nhỏ có dấu sáp hình tim, viền nét đứt như mép thư */
+.entry-card.paper-letter {
+  outline: 1.5px dashed rgba(217, 138, 153, 0.5);
+  outline-offset: -9px;
+}
+.entry-card.paper-letter::before {
+  top: 14px; right: 16px; width: 42px; height: 42px;
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><g transform='rotate(8 24 24)'><rect x='5' y='11' width='38' height='27' rx='3' fill='%23fffaf6' stroke='%23d98a99' stroke-width='1.8'/><path d='M6 13l18 13 18-13' fill='none' stroke='%23d98a99' stroke-width='1.8' stroke-linejoin='round'/><circle cx='24' cy='26.5' r='5.2' fill='%23c45c72'/><path d='M24 29.3c-1.9-1.4-2.9-2.3-2.9-3.4a1.5 1.5 0 0 1 2.9-.6 1.5 1.5 0 0 1 2.9.6c0 1.1-1 2-2.9 3.4z' fill='%23fff'/></g></svg>");
+  filter: drop-shadow(0 2px 2px rgba(196, 92, 114, 0.25));
+}
+.entry-card.paper-letter .entry-header { padding-right: 54px; }
+
+/* 🌤️ Bưu thiếp: tem có dấu bưu điện, dải viền thư hàng không ở đáy */
+.entry-card.paper-postcard::before {
+  top: 10px; right: 12px; width: 54px; height: 47px;
+  transform: rotate(4deg);
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 56'><rect x='17' y='4' width='42' height='46' fill='%23fffdf7' stroke='%23b9cfe2' stroke-width='3' stroke-dasharray='2.2 2.2'/><rect x='22' y='9' width='32' height='36' fill='%23cfe3f2'/><circle cx='44' cy='19' r='4.5' fill='%23f2b84b'/><path d='M22 45V35l8-7 6 5 5-3 8 6v9z' fill='%234F7A65'/><circle cx='17' cy='38' r='12' fill='none' stroke='%231f3344' stroke-opacity='.45' stroke-width='1.5'/><path d='M30 40q4-4 8 0t8 0t8 0M30 46q4-4 8 0t8 0t8 0' fill='none' stroke='%231f3344' stroke-opacity='.4' stroke-width='1.4'/></svg>");
+  filter: drop-shadow(0 2px 2px rgba(31, 51, 68, 0.18));
+}
+.entry-card.paper-postcard::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  left: 16px; right: 16px; bottom: 5px; height: 5px;
+  border-radius: 3px;
+  opacity: 0.75;
+  background: repeating-linear-gradient(115deg, #d9645a 0 12px, transparent 12px 18px, #3e6b94 18px 30px, transparent 30px 36px);
+}
+.entry-card.paper-postcard .entry-header { padding-right: 64px; }
+
+/* 📓 Giấy kẻ ngang: kẹp giấy kim loại, lề đỏ bên trái */
+.entry-card.paper-lined {
+  background-image:
+    linear-gradient(to right, transparent 10px, rgba(214, 108, 108, 0.38) 10px, rgba(214, 108, 108, 0.38) 11.5px, transparent 11.5px),
+    repeating-linear-gradient(to bottom, transparent 0, transparent 29px, rgba(133, 162, 194, 0.28) 30px);
+}
+.entry-card.paper-lined::before {
+  top: 2px; right: 22px; width: 18px; height: 38px;
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 48'><path d='M8 30V12a6 6 0 0 1 12 0v26a9 9 0 0 1-18 0V16' fill='none' stroke='%238d9db0' stroke-width='2.4' stroke-linecap='round'/></svg>");
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.2));
+}
+.entry-card.paper-lined .entry-header { padding-right: 44px; }
+
+/* 🌌 Đêm sao: trăng khuyết có quầng sáng nhẹ */
+.entry-card.paper-starry::before {
+  top: 10px; right: 14px; width: 40px; height: 40px;
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><path d='M32 6A18 18 0 1 0 42 36 14 14 0 0 1 32 6z' fill='%23ffe9ad'/><path d='M40 10l1.2 3.3 3.3 1.2-3.3 1.2L40 19l-1.2-3.3-3.3-1.2 3.3-1.2z' fill='%23fff3c8'/></svg>");
+  filter: drop-shadow(0 0 7px rgba(255, 233, 173, 0.5));
+}
+.entry-card.paper-starry .entry-header { padding-right: 52px; }

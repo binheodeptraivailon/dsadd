@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="cream">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nhật Ký Chung — Theme Elevate Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./paper-themes.css" />
+  <style>
+    .theme-switcher-bar {
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+      z-index: 100; display: flex; gap: 8px; padding: 8px 10px;
+      background: rgba(255,253,249,0.92); border: 1px solid var(--border);
+      border-radius: 999px; box-shadow: var(--shadow-lg); backdrop-filter: blur(12px);
+    }
+    .theme-switcher-bar button {
+      border: 1px solid var(--border); background: var(--paper); border-radius: 999px;
+      padding: 6px 12px; font-family: inherit; font-size: 0.78rem; cursor: pointer;
+    }
+    .theme-switcher-bar button.active {
+      background: var(--accent); color: #fff; border-color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">📖</span>
+        <div>
+          <h1>Nhật Ký Chung</h1>
+          <div class="connection-row">
+            <span class="status-dot online"></span>
+            <span class="conn-text">Đã kết nối realtime</span>
+          </div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" type="button">🎨</button>
+        <button class="icon-btn" type="button">🔄</button>
+        <button class="profile-btn" type="button">
+          <span class="avatar-dot" style="background:#C06C5B">B</span>
+          <span>Bin</span>
+          <span class="edit-hint">▾</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="home-hero">
+      <div class="home-hero-top">
+        <div>
+          <div class="home-hero-date">CHỦ NHẬT, 20 THÁNG 12</div>
+          <h2 class="home-hero-greeting">Khuya rồi, Bin <span>🌌</span></h2>
+          <p class="home-hero-prompt">“Hôm nay có điều gì làm bạn mỉm cười không?”</p>
+        </div>
+        <div class="streak-badge">
+          <span class="flame">🔥</span>
+          <span class="num">6</span>
+          <span class="label">ngày liên tiếp</span>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><span class="ico">📖</span><span class="val">7</span><span class="lbl">Trang viết</span></div>
+        <div class="hero-stat"><span class="ico">📅</span><span class="val">6</span><span class="lbl">Ngày viết</span></div>
+        <div class="hero-stat"><span class="ico">💗</span><span class="val">8</span><span class="lbl">Cảm xúc</span></div>
+        <div class="hero-stat"><span class="ico">💬</span><span class="val">2</span><span class="lbl">Hồi âm</span></div>
+      </div>
+      <div class="week-mood">
+        <div class="week-day"><span class="d">T2</span><div class="dot">·</div></div>
+        <div class="week-day"><span class="d">T3</span><div class="dot">🌿</div></div>
+        <div class="week-day"><span class="d">T4</span><div class="dot">⭐</div></div>
+        <div class="week-day"><span class="d">T5</span><div class="dot">🌙</div></div>
+        <div class="week-day"><span class="d">T6</span><div class="dot">🌧️</div></div>
+        <div class="week-day"><span class="d">T7</span><div class="dot">💌</div></div>
+        <div class="week-day today"><span class="d">Nay</span><div class="dot">☕</div></div>
+      </div>
+    </section>
+
+    <div class="presence-strip">
+      <span class="presence-pill"><span class="presence-dot"></span>Bin (Bạn)</span>
+      <span class="presence-pill writing"><span class="presence-dot" style="background:#c06c5b"></span>Bong ✍️</span>
+    </div>
+
+    <section class="live-peer-container">
+      <div class="live-peer-card">
+        <div class="live-peer-header">
+          <div class="live-badge">
+            <span class="pulse-dot"></span>
+            ✍️ Bong đang viết nhật ký<span class="typing-dots"><span></span><span></span><span></span></span>
+          </div>
+          <span class="tag-chip">🥰 Đang yêu</span>
+        </div>
+        <div class="live-draft-box">
+          <div class="live-draft-title">Chuyện hôm nay</div>
+          <div class="live-draft-content">Hôm nay anh có nhớ em không nhỉ...</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card composer-card">
+      <div class="composer-head">
+        <div>
+          <h2>Viết trang hôm nay</h2>
+          <p class="muted small">Chủ Nhật, 20 tháng 12, 2026</p>
+        </div>
+        <button class="ghost-btn compact-btn" type="button">Thu gọn</button>
+      </div>
+      <div class="diary-form">
+        <input class="composer-title-input" type="text" placeholder="Tiêu đề trang nhật ký (tuỳ chọn)..." />
+        <textarea class="composer-textarea" rows="4" placeholder="Hôm nay của bạn thế nào? Viết vài dòng gửi người thương nhé..."></textarea>
+        <div class="composer-toolbar">
+          <button class="tool-pill" type="button">😊 Tâm trạng</button>
+          <button class="tool-pill" type="button">🌤️ Thời tiết</button>
+          <button class="tool-pill" type="button">📍 Địa điểm</button>
+        </div>
+        <div class="composer-footer" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <div class="composer-mini-toggles muted small">✏️ Bút chì · 🔴 Live</div>
+          <button class="primary-btn" type="button">Đăng nhật ký ✨</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="today-chip">✦ Hôm nay — Chủ Nhật, 20 tháng 12, 2026</div>
+
+    <article class="card entry-card paper-letter">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+        <div style="display:flex;gap:10px;align-items:center;">
+          <span class="avatar-dot" style="background:#C06C5B;width:36px;height:36px;">B</span>
+          <div>
+            <strong>Bin</strong> <span class="tag-chip" style="padding:1px 8px;">BẠN</span>
+            <div class="muted small">21:10</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <span class="mood-badge tag-chip">☕ Ấm áp</span>
+          <button class="ghost-btn compact-btn" type="button">Sửa</button>
+          <button class="ghost-btn compact-btn" type="button">Xóa</button>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0;">
+        <span class="weather-badge">☀️ Nắng đẹp · 24°C</span>
+        <span class="location-badge">📍 Quán cà phê</span>
+      </div>
+      <h3 class="entry-title" style="margin:8px 0 6px;font-family:Lora,Georgia,serif;">Nắng đầu đông ở Đà Lạt</h3>
+      <div class="entry-body">
+        Sáng nay mình ngồi ở quán cà phê nhỏ cạnh hồ, nhìn sương tan dần trên mặt nước.<br/><br/>
+        Uống ly sữa nóng mà cứ nghĩ đến em, không biết em đã ăn sáng chưa nhỉ?
+      </div>
+    </article>
+  </main>
+
+  <div class="theme-switcher-bar">
+    <button type="button" class="active" data-t="cream">Kem Ấm</button>
+    <button type="button" data-t="matcha">Trà Xanh</button>
+    <button type="button" data-t="rose">Hoàng Hôn</button>
+    <button type="button" data-t="lavender">Oải Hương</button>
+    <button type="button" data-t="night">Đêm</button>
+  </div>
+  <script>
+    document.querySelectorAll('.theme-switcher-bar button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.documentElement.setAttribute('data-theme', btn.dataset.t);
+        document.querySelectorAll('.theme-switcher-bar button').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

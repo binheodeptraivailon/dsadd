@@ -1,0 +1,14 @@
+.splash-writer{width:min(260px,72vw);margin:0 auto 18px}
+.splash-writer svg{display:block;width:100%;height:auto}
+.gk-arm{transform-origin:111px 116px;animation:gk-write 1.2s ease-in-out infinite}
+.gk-head{transform-origin:93px 104px;animation:gk-nod 4.8s ease-in-out infinite}
+.gk-cur{transform-origin:41px 8px;animation:gk-sway 4.8s ease-in-out infinite}
+.gk-cur.r{transform-origin:159px 8px;animation-delay:-2.4s}
+.gk-star,.gk-glow{animation:gk-tw 2.4s ease-in-out infinite}
+.gk-ink{stroke-dasharray:30;animation:gk-ink 4.8s linear infinite}
+@keyframes gk-write{25%{transform:rotate(-4deg)}50%{transform:translateX(3px) rotate(2deg)}75%{transform:rotate(-3deg)}}
+@keyframes gk-nod{50%{transform:rotate(3deg)}}
+@keyframes gk-sway{50%{transform:skewX(-3deg)}}
+@keyframes gk-tw{50%{opacity:.15}}
+@keyframes gk-ink{from{stroke-dashoffset:30}80%,to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.splash-writer *{animation:none!important}}

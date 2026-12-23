@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="cream">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#c06c5b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Nhật Ký Chung" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <title>Nhật Ký Chung</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Caveat:wght@500;700&family=Courier+Prime:wght@400;700&family=Lora:ital,wght@0,500;0,600;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./paper-themes.css" />
+  <link rel="stylesheet" href="./splash-writing.css" />
+  <link rel="stylesheet" href="./extras.css" />
+</head>
+<body>
+  <!-- Animated Rotating Splash Screen -->
+  <section id="splashScreen" class="splash-screen" aria-label="Đang mở ứng dụng">
+    <div class="splash-content">
+      <div class="splash-writer" aria-hidden="true"><svg viewBox="0 0 200 170">
+<rect width="200" height="170" rx="18" fill="#4a3b5c"/><rect x="42" y="14" width="116" height="96" fill="#1e2a55"/>
+<circle cx="132" cy="36" r="11" fill="#ffe9a8"/><circle cx="126" cy="32" r="9" fill="#1e2a55"/>
+<g fill="#fff"><circle class="gk-star" cx="60" cy="30" r="1.5"/><circle class="gk-star" cx="84" cy="48" r="1" style="animation-delay:-.8s"/><circle class="gk-star" cx="146" cy="82" r="1.3" style="animation-delay:-1.6s"/></g>
+<path d="M42 14h116v96H42zM100 14v96M42 62h116" fill="none" stroke="#f1dfc4" stroke-width="4"/>
+<g fill="#b85f6b"><path class="gk-cur" d="M28 8h26q-6 52 8 108H28z"/><path class="gk-cur r" d="M172 8h-26q6 52-8 108h34z"/></g>
+<ellipse class="gk-glow" cx="34" cy="112" rx="32" ry="28" fill="#ffd58a" opacity=".3"/>
+<path d="M10 128h180v9H10zM20 137h7v33h-7zM173 137h7v33h-7z" fill="#a8704f"/>
+<path d="M27 127h16M35 127v-18" stroke="#2f2440" stroke-width="3"/><path d="M23 112l7-15h10l7 15z" fill="#f2b15c"/>
+<path d="M118 129l10-11q10-3 15 2q8-5 19-2l8 11q-14-4-27 0q-12-4-25 0z" fill="#fff7e8"/>
+<path class="gk-ink" d="M146 121h13M147 125h16" stroke="#6b5b7a" fill="none"/>
+<path d="M60 170q0-64 33-66q33 2 35 66z" fill="#e79a8f"/>
+<g class="gk-arm"><path d="M111 116q12 18 31 6" fill="none" stroke="#d9877d" stroke-width="10" stroke-linecap="round"/><circle cx="143" cy="121" r="4.5" fill="#f3c7a5"/><path d="M142 122l10-18" stroke="#2f2440" stroke-width="2.5" stroke-linecap="round"/></g>
+<g class="gk-head"><path d="M108 78q10 8 1 18z" fill="#f3c7a5"/><path d="M72 84q0-25 21-25t20 25q-2 20 9 36q-14 10-30 7q-16 5-30-5q11-16 10-38z" fill="#3b2630"/><path d="M93 70l-10-6v12zM93 70l10-6v12z" fill="#ffd27a"/></g>
+<path d="M68 170v-30q0-7 7-7h36q7 0 7 7v30M93 133v37" fill="none" stroke="#6e4636" stroke-width="5"/>
+</svg></div>
+      <h1 class="splash-title">Nhật Ký Chung</h1>
+      <p class="splash-subtitle" id="splashStatusText">Đang viết nhật ký...</p>
+      <div class="splash-bar"></div>
+      <div class="splash-version">Phiên bản 1.2</div>
+    </div>
+  </section>
+
+  <!-- Protected Login / Self-Registration Screen -->
+  <section id="authScreen" class="auth-screen hidden">
+    <div class="auth-card">
+      <img class="auth-logo" src="./icons/icon-192.png" alt="Nhật Ký Chung" />
+      <h1>Nhật Ký Chung</h1>
+      <p class="auth-subtitle">Không gian riêng tư dành cho hai người</p>
+
+      <div class="auth-tabs" role="tablist">
+        <button id="tabLoginBtn" class="auth-tab active" type="button" role="tab">Đăng nhập</button>
+        <button id="tabRegisterBtn" class="auth-tab" type="button" role="tab">Đăng ký</button>
+      </div>
+
+      <div id="authErrorBox" class="auth-error hidden"></div>
+      <div id="authInfoBox" class="auth-info hidden"></div>
+
+      <!-- Login Form -->
+      <form id="authForm" class="auth-form">
+        <div>
+          <label for="authEmail">Gmail / Email</label>
+          <input id="authEmail" type="email" autocomplete="email" placeholder="tenban@gmail.com" required />
+        </div>
+        <div>
+          <label for="authPassword">Mật khẩu</label>
+          <input id="authPassword" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu" required />
+        </div>
+        <button id="authSubmitBtn" class="primary-btn auth-submit" type="submit">Đăng nhập</button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="registerForm" class="auth-form hidden">
+        <div>
+          <label for="regDisplayName">Tên hiển thị</label>
+          <input id="regDisplayName" type="text" maxlength="40" placeholder="Ví dụ: Bin hoặc em Bong xinh" required />
+        </div>
+        <div>
+          <label for="regEmail">Gmail của bạn</label>
+          <input id="regEmail" type="email" autocomplete="email" placeholder="tenban@gmail.com" required />
+        </div>
+        <div>
+          <label for="regPassword">Mật khẩu (tối thiểu 6 ký tự)</label>
+          <input id="regPassword" type="password" autocomplete="new-password" minlength="6" placeholder="Nhập mật khẩu mới" required />
+        </div>
+        <div>
+          <label for="regInviteCode">Mã ghép đôi</label>
+          <input id="regInviteCode" type="text" placeholder="NK-XXXX-XXXX" required />
+        </div>
+        <button id="regSubmitBtn" class="primary-btn auth-submit" type="submit">Tạo tài khoản</button>
+      </form>
+
+      <div class="oauth-divider"><span id="oauthDividerLabel">hoặc đăng nhập nhanh với</span></div>
+      <div class="oauth-grid">
+        <button type="button" class="oauth-btn google" data-oauth-provider="google" title="Google">
+          <span class="oauth-badge" style="background:#fff;color:#db4437;border:1px solid #ddd;">G</span>
+          <span>Google</span>
+        </button>
+        <button type="button" class="oauth-btn facebook" data-oauth-provider="facebook" title="Facebook">
+          <span class="oauth-badge" style="background:rgba(255,255,255,0.22);color:#fff;">f</span>
+          <span>Facebook</span>
+        </button>
+        <button type="button" class="oauth-btn instagram" data-oauth-provider="instagram" title="Instagram">
+          <span class="oauth-badge" style="background:rgba(255,255,255,0.22);color:#fff;">IG</span>
+          <span>Instagram</span>
+        </button>
+      </div>
+
+      <div class="auth-hint">
+        Tối đa <strong>2 thành viên</strong> · Lưu trữ 24/7 trên Supabase.
+      </div>
+    </div>
+  </section>
+
+  <!-- Invite Code Activation Screen -->
+  <section id="claimScreen" class="auth-screen hidden">
+    <div class="auth-card">
+      <img class="auth-logo" src="./icons/icon-192.png" alt="Nhật Ký Chung" />
+      <h1>Kích hoạt sổ nhật ký</h1>
+      <p class="auth-subtitle" id="claimSubtitle">Nhập mã ghép đôi để tham gia không gian riêng tư của hai bạn.</p>
+      <div id="claimErrorBox" class="auth-error hidden"></div>
+      <form id="claimForm" class="auth-form">
+        <div>
+          <label for="claimDisplayName">Tên hiển thị</label>
+          <input id="claimDisplayName" type="text" maxlength="40" placeholder="Ví dụ: Bin hoặc em Bong xinh" required />
+        </div>
+        <div>
+          <label for="claimInviteCode">Mã ghép đôi</label>
+          <input id="claimInviteCode" type="text" placeholder="NK-XXXX-XXXX" required />
+        </div>
+        <button id="claimSubmitBtn" class="primary-btn auth-submit" type="submit">Kích hoạt & Mở Nhật Ký</button>
+      </form>
+      <button id="claimLogoutBtn" class="auth-secondary-link" type="button">Đăng xuất / dùng tài khoản khác</button>
+    </div>
+  </section>
+
+  <!-- Main Protected App Shell -->
+  <div id="appShell" class="hidden">
+    <!-- Minimal Single-Row Topbar -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <span class="brand-icon" aria-hidden="true">📖</span>
+          <div>
+            <h1>Nhật Ký Chung</h1>
+            <div class="connection-row">
+              <span id="connDot" class="status-dot offline"></span>
+              <span id="connText" class="conn-text">Đang kết nối...</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button id="themeBtn" class="icon-btn" type="button" title="Đổi giao diện (Theme)">🎨</button>
+          <button id="refreshBtn" class="icon-btn" type="button" title="Đồng bộ bài viết mới">🔄</button>
+          <button id="profileBtn" class="profile-btn" type="button" title="Hồ sơ & Cài đặt">
+            <span id="myAvatar" class="avatar-dot">M</span>
+            <span id="myNameLabel">Bạn</span>
+            <span class="edit-hint">▾</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Home Hero Dashboard -->
+      <section id="homeHero" class="home-hero" aria-label="Tóm tắt hôm nay"></section>
+
+      <!-- Slim Online Presence Strip -->
+      <div id="presenceBar" class="presence-strip" title="Ai đang mở sổ nhật ký"></div>
+
+      <!-- Profile & Settings Drawer -->
+      <section id="profilePanel" class="card profile-panel hidden">
+        <div class="profile-panel-head">
+          <h3>Hồ sơ & Cài đặt</h3>
+          <button id="closeProfileBtn" class="text-btn" type="button">Đóng</button>
+        </div>
+
+        <div class="avatar-edit">
+          <span id="avatarPreview" class="avatar-dot avatar-lg">M</span>
+          <div class="avatar-edit-actions">
+            <button id="avatarPickBtn" class="mini-action-btn" type="button">📷 Đổi ảnh đại diện</button>
+            <input id="avatarInput" type="file" accept="image/*" hidden />
+            <button id="avatarRemoveBtn" class="text-btn hidden" type="button">Bỏ ảnh</button>
+          </div>
+        </div>
+
+        <form id="profileForm" class="profile-form">
+          <input
+            id="nameInput"
+            type="text"
+            maxlength="40"
+            placeholder="Nhập tên hoặc biệt danh của bạn..."
+            required
+          />
+          <div class="color-picker" id="colorPicker">
+            <button type="button" class="color-swatch active" data-color="#C06C5B" style="background:#C06C5B" aria-label="Đỏ đất"></button>
+            <button type="button" class="color-swatch" data-color="#4F7A65" style="background:#4F7A65" aria-label="Xanh lá dịu"></button>
+            <button type="button" class="color-swatch" data-color="#5B7898" style="background:#5B7898" aria-label="Xanh dương"></button>
+            <button type="button" class="color-swatch" data-color="#8C6AA8" style="background:#8C6AA8" aria-label="Tím oải hương"></button>
+            <button type="button" class="color-swatch" data-color="#B88346" style="background:#B88346" aria-label="Nâu mật ong"></button>
+          </div>
+          <button class="primary-btn" type="submit">Lưu</button>
+        </form>
+
+        <div class="settings-list">
+          <div class="settings-row">
+            <div>
+              <strong>✏️ Tiếng bút chì viết trên giấy</strong>
+              <div class="muted small">Âm thanh sột soạt nhẹ khi gõ nhật ký</div>
+            </div>
+            <label class="switch">
+              <input id="settingsPaperToggle" type="checkbox" checked />
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+
+          <div class="settings-row">
+            <div>
+              <strong>🔔 Chuông báo khi có bài/hồi âm</strong>
+              <div class="muted small" id="settingsNotifyDesc">Đang đồng bộ 24/7 qua Supabase</div>
+            </div>
+            <div class="inline-row">
+              <button id="testPushBtn" class="mini-action-btn" type="button">Thử</button>
+              <label class="switch">
+                <input id="settingsSoundToggle" type="checkbox" checked />
+                <span class="switch-slider"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-logout-row">
+          <span class="muted small" id="accountEmailLabel"></span>
+          <button id="logoutBtn" class="danger-ghost-btn" type="button">Đăng xuất</button>
+        </div>
+      </section>
+
+      <!-- Live Peer Typing / Live Draft Banner -->
+      <section id="livePeerContainer" class="live-peer-container hidden"></section>
+
+      <!-- Clean Minimal Notebook Composer -->
+      <section class="card composer-card">
+        <div class="composer-head">
+          <div>
+            <h2 id="composerTitleHeading">Viết trang hôm nay</h2>
+            <p class="muted small" id="todaySubtitle"></p>
+          </div>
+          <button id="toggleComposerBtn" class="ghost-btn compact-btn" type="button">Thu gọn</button>
+        </div>
+
+        <button id="openSceneBtn" class="primary-btn" type="button" style="width:100%;margin-bottom:12px">✍️ Viết nhật ký</button>
+
+        <form id="diaryForm" class="diary-form">
+          <input
+            id="entryTitle"
+            class="composer-title-input"
+            type="text"
+            maxlength="140"
+            placeholder="Tiêu đề trang nhật ký (tuỳ chọn)..."
+          />
+
+          <textarea
+            id="entryContent"
+            class="composer-textarea"
+            rows="5"
+            placeholder="Hôm nay của bạn thế nào? Viết vài dòng gửi người thương nhé..."
+            required
+          ></textarea>
+
+          <!-- Compact Selected Metadata Chips (only shows what's active!) -->
+          <div id="composerTagsStrip" class="composer-tags-strip"></div>
+
+          <!-- Image Previews -->
+          <div id="imagePreviewGrid" class="image-preview-grid hidden"></div>
+
+          <!-- Single-Row Neat Toolbar (opens ONE drawer at a time!) -->
+          <div class="composer-toolbar" role="toolbar" aria-label="Công cụ bài viết">
+            <button type="button" class="tool-pill" data-drawer="mood">😊 <span>Tâm trạng</span></button>
+            <button type="button" class="tool-pill" data-drawer="weather">🌤️ <span>Thời tiết</span></button>
+            <button type="button" class="tool-pill" data-drawer="location">📍 <span>Địa điểm</span></button>
+            <button type="button" class="tool-pill" data-drawer="music">🎵 <span>Nhạc</span></button>
+            <button type="button" class="tool-pill" data-drawer="style">✨ <span>Kiểu giấy</span></button>
+            <label class="tool-pill" for="imageInput">
+              🖼️ <span>Ảnh</span>
+              <input id="imageInput" type="file" accept="image/*" multiple hidden />
+            </label>
+            <button id="openCameraBtn" type="button" class="tool-pill">📸 <span>Chụp</span></button>
+            <input id="cameraFallbackInput" type="file" accept="image/*" capture="environment" hidden />
+          </div>
+
+          <!-- Drawer: Mood -->
+          <div id="drawer-mood" class="composer-drawer hidden">
+            <div class="drawer-head">
+              <span class="drawer-title">Chọn tâm trạng</span>
+              <button type="button" class="text-btn" data-close-drawer>Xong</button>
+            </div>
+            <div id="moodPills" class="mood-pills"></div>
+          </div>
+
+          <!-- Drawer: Weather -->
+          <div id="drawer-weather" class="composer-drawer hidden">
+            <div class="drawer-head">
+              <span class="drawer-title">Thời tiết hôm nay</span>
+              <div class="inline-row">
+                <button id="autoWeatherBtn" class="mini-action-btn" type="button">Auto thời tiết</button>
+                <button type="button" class="text-btn" data-close-drawer>Xong</button>
+              </div>
+            </div>
+            <div class="inline-row">
+              <input id="entryTemp" class="temp-input" type="text" maxlength="16" placeholder="26°C" />
+              <span class="muted small">Chọn biểu tượng thời tiết bên dưới:</span>
+            </div>
+            <div id="weatherPills" class="weather-pills"></div>
+          </div>
+
+          <!-- Drawer: Location -->
+          <div id="drawer-location" class="composer-drawer hidden">
+            <div class="drawer-head">
+              <span class="drawer-title">Địa điểm</span>
+              <div class="inline-row">
+                <button id="autoLocationBtn" class="mini-action-btn" type="button">Lấy vị trí hiện tại</button>
+                <button type="button" class="text-btn" data-close-drawer>Xong</button>
+              </div>
+            </div>
+            <input
+              id="entryLocation"
+              type="text"
+              maxlength="100"
+              placeholder="Ví dụ: Quán cà phê gần biển, Nha Trang..."
+            />
+            <div id="locationPresets" class="location-presets"></div>
+          </div>
+
+          <!-- Drawer: Online Music -->
+          <div id="drawer-music" class="composer-drawer hidden">
+            <div class="drawer-head">
+              <span class="drawer-title">Gắn nhạc trực tuyến</span>
+              <div class="inline-row">
+                <button id="previewMusicBtn" class="mini-action-btn" type="button" disabled>▶️ Nghe thử</button>
+                <button type="button" class="text-btn" data-close-drawer>Xong</button>
+              </div>
+            </div>
+            <div class="inline-row">
+              <input id="musicSearchInput" type="text" class="flex-input" placeholder="Tìm tên bài hát hoặc ca sĩ..." />
+              <button id="musicSearchBtn" class="primary-btn compact-btn" type="button">Tìm</button>
+            </div>
+            <div id="musicSearchResults" class="music-results-list hidden"></div>
+            <input id="musicUrlInput" class="full-url-input" type="url" placeholder="Hoặc dán link YouTube / Spotify / MP3..." />
+            <div id="musicPresetPills" class="weather-pills"></div>
+            <div id="musicSelectedLabel" class="muted small"></div>
+          </div>
+
+          <!-- Drawer: Custom Post Style -->
+          <div id="drawer-style" class="composer-drawer hidden">
+            <div class="drawer-head">
+              <span class="drawer-title">Trang trí bài viết</span>
+              <div class="inline-row">
+                <button id="resetStyleBtn" class="mini-action-btn" type="button">Mặc định</button>
+                <button type="button" class="text-btn" data-close-drawer>Xong</button>
+              </div>
+            </div>
+            <div class="custom-grid">
+              <div class="custom-field">
+                <label for="stylePaperSelect">Kiểu giấy</label>
+                <select id="stylePaperSelect">
+                  <option value="default">📄 Giấy kem mặc định</option>
+                  <option value="lined">📓 Giấy kẻ ngang</option>
+                  <option value="letter">💌 Thư tình hồng</option>
+                  <option value="postcard">🌤️ Bưu thiếp xanh</option>
+                  <option value="minimal">🧾 Tối giản viền màu</option>
+                  <option value="starry">🌌 Đêm sao</option>
+                </select>
+              </div>
+              <div class="custom-field">
+                <label for="styleFontSelect">Phông chữ</label>
+                <select id="styleFontSelect">
+                  <option value="lora">Lora (Cổ điển)</option>
+                  <option value="sans">Hiện đại</option>
+                  <option value="hand">Chữ viết tay</option>
+                  <option value="mono">Máy đánh chữ</option>
+                </select>
+              </div>
+              <div class="custom-field">
+                <label>Căn lề</label>
+                <div class="align-toggle">
+                  <button type="button" class="chip-btn active" data-align="left">Trái</button>
+                  <button type="button" class="chip-btn" data-align="center">Giữa</button>
+                </div>
+              </div>
+              <div class="custom-field">
+                <label>Màu tiêu đề</label>
+                <div class="color-picker" id="postAccentPicker">
+                  <button type="button" class="color-swatch active" data-post-color="" style="background:linear-gradient(135deg,#c06c5b,#4f7a65)" title="Theo theme"></button>
+                  <button type="button" class="color-swatch" data-post-color="#C06C5B" style="background:#C06C5B" aria-label="Đỏ đất"></button>
+                  <button type="button" class="color-swatch" data-post-color="#4F7A65" style="background:#4F7A65" aria-label="Xanh lá"></button>
+                  <button type="button" class="color-swatch" data-post-color="#C45C72" style="background:#C45C72" aria-label="Hồng"></button>
+                  <button type="button" class="color-swatch" data-post-color="#7A5EA8" style="background:#7A5EA8" aria-label="Tím"></button>
+                  <button type="button" class="color-swatch" data-post-color="#3E6B94" style="background:#3E6B94" aria-label="Xanh biển"></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slim Footer -->
+          <div class="composer-footer">
+            <div class="composer-mini-toggles">
+              <label class="live-toggle" title="Bật tiếng bút chì viết trên giấy khi gõ">
+                <input id="paperSoundToggle" type="checkbox" checked />
+                <span>✏️ Bút chì</span>
+              </label>
+              <label class="live-toggle" title="Khi bật, đối phương thấy trực tiếp dòng bạn đang gõ">
+                <input id="livePreviewToggle" type="checkbox" checked />
+                <span>Live</span>
+              </label>
+            </div>
+
+            <div class="composer-submit-group">
+              <button id="cancelEditBtn" class="ghost-btn compact-btn hidden" type="button">Hủy sửa</button>
+              <button id="submitEntryBtn" class="primary-btn" type="submit">Đăng nhật ký ✨</button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- Compact Search + Expandable Filter -->
+      <section class="filter-section">
+        <div class="filter-bar">
+          <div class="search-box">
+            <span aria-hidden="true">🔍</span>
+            <input id="searchInput" type="search" placeholder="Tìm trong nhật ký..." />
+          </div>
+          <button id="toggleFilterBtn" class="ghost-btn filter-toggle-btn" type="button">Lọc ▾</button>
+        </div>
+        <div id="filterDrawer" class="filter-chips hidden">
+          <select id="authorFilter">
+            <option value="all">Tất cả tác giả</option>
+            <option value="mine">Chỉ bài của mình</option>
+            <option value="others">Bài của người kia</option>
+          </select>
+          <select id="moodFilter">
+            <option value="all">Mọi tâm trạng</option>
+          </select>
+          <select id="weatherFilter">
+            <option value="all">Mọi thời tiết</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Diary Timeline -->
+      <section id="timeline" class="timeline"></section>
+    </main>
+  </div>
+
+  <!-- Theme Picker Modal -->
+  <div id="themeModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="card modal-card">
+      <div class="profile-panel-head">
+        <h3>🎨 Chọn giao diện</h3>
+        <button id="closeThemeModalBtn" class="text-btn" type="button">Đóng</button>
+      </div>
+      <div id="themeGrid" class="theme-grid" style="margin-top:14px;"></div>
+    </div>
+  </div>
+
+  <!-- Live Camera Modal -->
+  <div id="cameraModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="card modal-card camera-card">
+      <div class="profile-panel-head">
+        <h3>📸 Chụp ảnh nhật ký</h3>
+        <button id="closeCameraModalBtn" class="text-btn" type="button">Đóng</button>
+      </div>
+      <div class="share-modal-body">
+        <div id="cameraErrorBox" class="auth-error hidden"></div>
+        <div class="camera-stage">
+          <video id="cameraVideo" autoplay playsinline muted></video>
+          <img id="cameraPreviewImg" class="hidden" alt="Ảnh vừa chụp" />
+          <canvas id="cameraCanvas" class="hidden"></canvas>
+        </div>
+        <div class="camera-controls">
+          <button id="switchCameraBtn" class="ghost-btn" type="button">🔄 Đổi camera</button>
+          <button id="capturePhotoBtn" class="primary-btn" type="button">📸 Chụp ngay</button>
+          <button id="retakePhotoBtn" class="ghost-btn hidden" type="button">↩️ Chụp lại</button>
+          <button id="usePhotoBtn" class="primary-btn hidden" type="button">✓ Dùng ảnh này</button>
+          <button id="nativeCameraBtn" class="ghost-btn" type="button">📱 Camera máy</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Image Lightbox -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true">
+    <button id="lightboxClose" class="lightbox-close" type="button" aria-label="Đóng">✕</button>
+    <img id="lightboxImg" src="" alt="Ảnh nhật ký phóng to" />
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./config.js"></script>
+  <script src="./audio.js"></script>
+  <script src="./diary-forms.js"></script>
+  <script src="./app.js"></script>
+
+  <script src="./update.js"></script>
+</body>
+</html>
